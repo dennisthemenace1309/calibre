@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+:root {
+  /* Warm Glass Theme - Claude x Apple Vision Pro */
+  --background: #F2F2EB;
+  /* Slightly darker warm grey for better contrast with white glass */
+  --foreground: #1A1A1A;
+  /* Darker black for sharper text */
+
+  /* Glass Surfaces - Increased opacity for legibility */
+  --glass-panel: rgba(255, 255, 255, 0.85);
+  --glass-border: rgba(255, 255, 255, 0.8);
+
+  /* Accents (Earth Tones) */
+  --accent-primary: #C66342;
+  /* Slightly deeper Terracotta */
+  --accent-secondary: #7A9186;
+  /* Deeper Sage */
+  --accent-tertiary: #3E4756;
+  /* Darker Slate */
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #121214;
+    /* Darker background */
+    --foreground: #F0F0F0;
+    /* Brighter white */
+
+    --glass-panel: rgba(40, 40, 45, 0.75);
+    /* More opaque dark glass */
+    --glass-border: rgba(255, 255, 255, 0.15);
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-glass: var(--glass-panel);
+  --color-glass-border: var(--glass-border);
+
+  --color-accent-primary: var(--accent-primary);
+  --color-accent-secondary: var(--accent-secondary);
+  --color-accent-tertiary: var(--accent-tertiary);
+
+  --font-sans: var(--font-outfit);
+  --font-serif: var(--font-syne);
+
+  --backdrop-blur-xs: 2px;
+  --backdrop-blur-xl: 24px;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Glass Utilities */
+.glass-panel {
+  background: var(--glass-panel);
+  backdrop-filter: blur(32px);
+  /* Increased blur */
+  -webkit-backdrop-filter: blur(32px);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
+  /* Added subtle shadow for separation */
+}
+
+.glass-button {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  transition: all 0.3s ease;
+}
+
+.glass-button:active {
+  transform: scale(0.98);
+  background: rgba(255, 255, 255, 0.2);
+}
